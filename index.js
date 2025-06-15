@@ -59,7 +59,6 @@ async function run() {
       }
     })
 
-
     // Get The Food That Already Expired
     app.get('/expired-foods', async (req, res) => {
       try {
@@ -91,6 +90,13 @@ async function run() {
       } catch (err) {
         res.status(500).send({ message: 'Error fetching expired foods', error: err });
       }
+    });
+
+    // Post The Food Data
+    app.post('/foods-data', async (req, res) => {
+      const food = req.body;
+      const result = await client.db('ZeroSpoil').collection('foods-data').insertOne(food);
+      res.send(result);
     });
 
 
