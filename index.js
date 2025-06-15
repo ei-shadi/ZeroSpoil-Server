@@ -23,13 +23,82 @@ const client = new MongoClient(process.env.MONGODB_URI, {
 
 async function run() {
   try {
+    // Get The Food Data
+    app.get('/foods-data', async (req, res) => {
+      try {
+        const today = new Date();
+        const fiveDaysLater = new Date();
+        fiveDaysLater.setDate(today.getDate() + 5);
+
+        const result = await client
+          .db('ZeroSpoil')
+          .collection('foods-data')
+          .aggregate([
+            {
+              $addFields: {
+                expiryDateObj: {
+                  $toDate: "$expiryDate"
+                }
+              }
+            },
+            {
+              $match: {
+                expiryDateObj: {
+                  $gte: today,
+                  $lte: fiveDaysLater
+                }
+              }
+            }
+          ])
+          .toArray();
+
+        res.send(result);
+
+      } catch (err) {
+        res.status(500).send({ message: 'Error fetching expired foods', error: err });
+      }
+    })
+
+
+    // Get The Food That Already Expired
+    app.get('/expired-foods', async (req, res) => {
+      try {
+        const today = new Date();
+
+        const result = await client
+          .db('ZeroSpoil')
+          .collection('foods-data')
+          .aggregate([
+            {
+              $addFields: {
+                expiryDateObj: { $toDate: "$expiryDate" }
+              }
+            },
+            {
+              $match: {
+                expiryDateObj: { $lt: today }
+              }
+            },
+            {
+              $sort: {
+                expiryDateObj: 1
+              }
+            }
+          ])
+          .toArray();
+
+        res.send(result);
+      } catch (err) {
+        res.status(500).send({ message: 'Error fetching expired foods', error: err });
+      }
+    });
 
 
 
     // Send a ping to confirm a successful connection  
     await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully connected to MongoDB!");
-    
+    console.log("Ping Pong . You successfully connected to MongoDB!");
+
   } finally {
 
   }
