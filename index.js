@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -38,7 +38,7 @@ async function run() {
     })
 
     // Get The Food Data Which Will Expire Within 5 Days
-    app.get('/foods-data', async (req, res) => {
+    app.get('/upcoming-expire-foods', async (req, res) => {
       try {
         const today = new Date();
         const fiveDaysLater = new Date();
@@ -106,6 +106,14 @@ async function run() {
       }
     });
 
+    // Get The Food Data With Specific Id
+    app.get('/food-details/:id', async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await client.db('ZeroSpoil').collection('foods-data').findOne(query);
+      res.send(result);
+    });
+
     // Post The Food Data
     app.post('/foods-data', async (req, res) => {
       const food = req.body;
@@ -113,6 +121,38 @@ async function run() {
       res.send(result);
     });
 
+    // Post The Note For Food
+    app.post('/food-data/:id', async (req, res) => {
+      const id = req.params.id;
+      const note = req.body.note;
+      const query = { _id: new ObjectId(id) };
+      const pad = (n) => n.toString().padStart(2, '0');
+
+      const formatDate = (date) => {
+        const year = date.getFullYear();
+        const month = pad(date.getMonth() + 1);
+        const day = pad(date.getDate());
+
+        let hours = date.getHours();
+        const minutes = pad(date.getMinutes());
+        const ampm = hours >= 12 ? 'pm' : 'am';
+        hours = hours % 12 || 12;
+        hours = pad(hours);
+
+        return `${year}-${month}-${day} ${hours}:${minutes} ${ampm}`;
+      };
+      
+      const formattedDate = formatDate(new Date());
+
+      const updateDoc = {
+        $set: {
+          note: note,
+          addedDate: formattedDate,
+        },
+      };
+      const result = await client.db('ZeroSpoil').collection('foods-data').updateOne(query, updateDoc);
+      res.send(result);
+    })
 
 
     // Send a ping to confirm a successful connection  
