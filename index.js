@@ -114,6 +114,19 @@ async function run() {
       res.send(result);
     });
 
+    // Get The Food Data By Email
+    app.get('/food-data-by-email/:email', async (req, res) => {
+      const email = req.params.email;
+      const query = { userEmail: email };
+      const result = await client
+        .db('ZeroSpoil')
+        .collection('foods-data')
+        .find(query)
+        .toArray();
+      res.send(result);
+    });
+
+
     // Post The Food Data
     app.post('/foods-data', async (req, res) => {
       const food = req.body;
@@ -141,7 +154,7 @@ async function run() {
 
         return `${year}-${month}-${day} ${hours}:${minutes} ${ampm}`;
       };
-      
+
       const formattedDate = formatDate(new Date());
 
       const updateDoc = {

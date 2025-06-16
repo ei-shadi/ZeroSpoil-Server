@@ -53,7 +53,8 @@
     "category": "Vegetable",
     "quantity": "1 kg",
     "expiryDate": "2025-06-20",
-    "image": "https://i.ibb.co/C3RbLWGG/Tomatoes.jpg"
+    "image": "https://i.ibb.co/C3RbLWGG/Tomatoes.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 8,
@@ -61,7 +62,8 @@
     "category": "Dairy",
     "quantity": "250g",
     "expiryDate": "2025-06-21",
-    "image": "https://i.ibb.co/jZTRDt4h/Cheddar-Cheese.jpg"
+    "image": "https://i.ibb.co/jZTRDt4h/Cheddar-Cheese.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 9,
@@ -69,7 +71,8 @@
     "category": "Frozen",
     "quantity": "1 pack",
     "expiryDate": "2025-06-23",
-    "image": "https://i.ibb.co/35qnLYhy/Frozen-Peas.jpg"
+    "image": "https://i.ibb.co/35qnLYhy/Frozen-Peas.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 10,
@@ -77,7 +80,8 @@
     "category": "Fruit",
     "quantity": "6 pcs",
     "expiryDate": "2025-06-25",
-    "image": "https://i.ibb.co/B5DcMrF1/Bananas.jpg"
+    "image": "https://i.ibb.co/B5DcMrF1/Bananas.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 11,
@@ -85,7 +89,8 @@
     "category": "Dairy Alternatives",
     "quantity": "1 liter",
     "expiryDate": "2025-06-27",
-    "image": "https://i.ibb.co/XfRGzWkM/Almond-Milk.jpg"
+    "image": "https://i.ibb.co/XfRGzWkM/Almond-Milk.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 12,
@@ -93,7 +98,8 @@
     "category": "Grains",
     "quantity": "500g",
     "expiryDate": "2025-06-29",
-    "image": "https://i.ibb.co/G3BqvvmM/Pasta.jpg"
+    "image": "https://i.ibb.co/G3BqvvmM/Pasta.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 13,
@@ -101,7 +107,8 @@
     "category": "Poultry",
     "quantity": "12 pcs",
     "expiryDate": "2025-07-1",
-    "image": "https://i.ibb.co/j9Ws1kF4/Eggs.jpg"
+    "image": "https://i.ibb.co/j9Ws1kF4/Eggs.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 14,
@@ -109,7 +116,8 @@
     "category": "Dairy",
     "quantity": "200g",
     "expiryDate": "2025-07-3",
-    "image": "https://i.ibb.co/wFYRWyZT/Butter.jpg"
+    "image": "https://i.ibb.co/wFYRWyZT/Butter.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 15,
@@ -117,7 +125,8 @@
     "category": "Grains",
     "quantity": "1 kg",
     "expiryDate": "2025-07-5",
-    "image": "https://i.ibb.co/G41mYbDs/Rice.png"
+    "image": "https://i.ibb.co/G41mYbDs/Rice.png",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 16,
@@ -125,7 +134,8 @@
     "category": "Beverage",
     "quantity": "1 liter",
     "expiryDate": "2025-07-7",
-    "image": "https://i.ibb.co/G3nGb14y/Orange-Juice.jpg"
+    "image": "https://i.ibb.co/G3nGb14y/Orange-Juice.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 18,
@@ -133,7 +143,8 @@
     "category": "Seafood",
     "quantity": "2 fillets",
     "expiryDate": "2025-07-9",
-    "image": "https://i.ibb.co/B28HwfR1/Salmon-Fillet.jpg"
+    "image": "https://i.ibb.co/B28HwfR1/Salmon-Fillet.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   },
   {
     "id": 19,
@@ -141,6 +152,7 @@
     "category": "Vegetable",
     "quantity": "1 kg",
     "expiryDate": "2025-07-11",
-    "image": "https://i.ibb.co/BHSjggQM/Carrots.jpg"
+    "image": "https://i.ibb.co/BHSjggQM/Carrots.jpg",
+    "userEmail": "eftajulislam.coder@gmail.com"
   }
 ]
