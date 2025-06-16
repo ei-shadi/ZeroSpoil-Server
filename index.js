@@ -23,7 +23,21 @@ const client = new MongoClient(process.env.MONGODB_URI, {
 
 async function run() {
   try {
-    // Get The Food Data
+    // Get The Food Data All
+    app.get('/foods-data', async (req, res) => {
+      try {
+        const result = await client
+          .db('ZeroSpoil')
+          .collection('foods-data')
+          .find()
+          .toArray();
+        res.send(result);
+      } catch (err) {
+        res.status(500).send({ message: 'Error fetching expired foods', error: err });
+      }
+    })
+
+    // Get The Food Data Which Will Expire Within 5 Days
     app.get('/foods-data', async (req, res) => {
       try {
         const today = new Date();
