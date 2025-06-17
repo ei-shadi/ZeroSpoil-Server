@@ -255,6 +255,33 @@ async function run() {
       }
     });
 
+    // Search Functionality For Food
+    app.get('/foods-data/search', async (req, res) => {
+      try {
+        const { search = "", category = "" } = req.query;
+
+        const query = {};
+
+        if (search) {
+          query.title = { $regex: search, $options: "i" }; 
+        }
+
+        if (category) {
+          query.category = category; 
+        }
+
+        const result = await client
+          .db('ZeroSpoil')
+          .collection('foods-data')
+          .find(query)
+          .toArray();
+
+        res.send(result);
+      } catch (err) {
+        res.status(500).send({ message: 'Error fetching filtered foods', error: err.message });
+      }
+    });
+
 
 
     // Send a ping to confirm a successful connection  
