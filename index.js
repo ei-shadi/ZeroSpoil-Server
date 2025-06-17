@@ -108,64 +108,136 @@ async function run() {
 
     // Get The Food Data With Specific Id
     app.get('/food-details/:id', async (req, res) => {
-      const id = req.params.id;
-      const query = { _id: new ObjectId(id) };
-      const result = await client.db('ZeroSpoil').collection('foods-data').findOne(query);
-      res.send(result);
+      try {
+        const id = req.params.id;
+        const query = { _id: new ObjectId(id) };
+        const result = await client.db('ZeroSpoil').collection('foods-data').findOne(query);
+
+        if (!result) {
+          return res.status(404).send({ error: 'Food item not found' });
+        }
+
+        res.send(result);
+      } catch (error) {
+        console.error('Error fetching food details:', error);
+        res.status(500).send({ error: 'Internal server error' });
+      }
     });
 
     // Get The Food Data By Email
     app.get('/food-data-by-email/:email', async (req, res) => {
-      const email = req.params.email;
-      const query = { userEmail: email };
-      const result = await client
-        .db('ZeroSpoil')
-        .collection('foods-data')
-        .find(query)
-        .toArray();
-      res.send(result);
+      try {
+        const email = req.params.email;
+        const query = { userEmail: email };
+        const result = await client
+          .db('ZeroSpoil')
+          .collection('foods-data')
+          .find(query)
+          .toArray();
+
+        res.send(result);
+      } catch (error) {
+        console.error('Error fetching food data by email:', error);
+        res.status(500).send({ error: 'Internal server error' });
+      }
     });
 
 
     // Post The Food Data
     app.post('/foods-data', async (req, res) => {
-      const food = req.body;
-      const result = await client.db('ZeroSpoil').collection('foods-data').insertOne(food);
-      res.send(result);
+      try {
+        const food = req.body;
+
+        if (!food || Object.keys(food).length === 0) {
+          return res.status(400).send({ error: 'Food data is required' });
+        }
+
+        const result = await client.db('ZeroSpoil').collection('foods-data').insertOne(food);
+        res.send(result);
+      } catch (error) {
+        console.error('Error inserting food data:', error);
+        res.status(500).send({ error: 'Internal server error' });
+      }
     });
 
     // Post The Note For Food
     app.post('/food-data/:id', async (req, res) => {
-      const id = req.params.id;
-      const note = req.body.note;
-      const query = { _id: new ObjectId(id) };
-      const pad = (n) => n.toString().padStart(2, '0');
+      try {
+        const id = req.params.id;
+        const note = req.body.note;
 
-      const formatDate = (date) => {
-        const year = date.getFullYear();
-        const month = pad(date.getMonth() + 1);
-        const day = pad(date.getDate());
+        if (!note) {
+          return res.status(400).send({ error: 'Note is required' });
+        }
 
-        let hours = date.getHours();
-        const minutes = pad(date.getMinutes());
-        const ampm = hours >= 12 ? 'pm' : 'am';
-        hours = hours % 12 || 12;
-        hours = pad(hours);
+        const query = { _id: new ObjectId(id) };
 
-        return `${year}-${month}-${day} ${hours}:${minutes} ${ampm}`;
-      };
+        const pad = (n) => n.toString().padStart(2, '0');
 
-      const formattedDate = formatDate(new Date());
+        const formatDate = (date) => {
+          const year = date.getFullYear();
+          const month = pad(date.getMonth() + 1);
+          const day = pad(date.getDate());
 
-      const updateDoc = {
-        $set: {
-          note: note,
-          addedDate: formattedDate,
-        },
-      };
-      const result = await client.db('ZeroSpoil').collection('foods-data').updateOne(query, updateDoc);
-      res.send(result);
-    })
+          let hours = date.getHours();
+          const minutes = pad(date.getMinutes());
+          const ampm = hours >= 12 ? 'pm' : 'am';
+          hours = hours % 12 || 12;
+          hours = pad(hours);
+
+          return `${year}-${month}-${day} ${hours}:${minutes} ${ampm}`;
+        };
+
+        const formattedDate = formatDate(new Date());
+
+        const updateDoc = {
+          $set: {
+            note: note,
+            addedDate: formattedDate,
+          },
+        };
+
+        const result = await client.db('ZeroSpoil').collection('foods-data').updateOne(query, updateDoc);
+
+        if (result.matchedCount === 0) {
+          return res.status(404).send({ error: 'Food item not found' });
+        }
+
+        res.send(result);
+      } catch (error) {
+        console.error('Error updating food data:', error);
+        res.status(500).send({ error: 'Internal server error' });
+      }
+    });
+
+
+    // Update The Food Data
+    app.put('/foods-data/:id', async (req, res) => {
+      try {
+        const id = req.params.id;
+        const food = req.body;
+
+        const query = { _id: new ObjectId(id) };
+        const option = { upsert: true };
+        const updateDoc = {
+          $set: {
+            title: food.title,
+            quantity: food.quantity,
+            expiryDate: food.expiryDate,
+          },
+        };
+
+        const result = await client.db('ZeroSpoil').collection('foods-data').updateOne(query, updateDoc, option);
+
+        res.send(result);
+      } catch (error) {
+        console.error('Error updating food data:', error);
+        res.status(500).send({ error: 'Internal server error' });
+      }
+    });
+
+   
+
 
 
     // Send a ping to confirm a successful connection  
