@@ -236,7 +236,24 @@ async function run() {
       }
     });
 
-   
+    // Delete The Food Data
+    app.delete('/foods-data/:id', async (req, res) => {
+      try {
+        const id = req.params.id;
+        const query = { _id: new ObjectId(id) };
+
+        const result = await client.db('ZeroSpoil').collection('foods-data').deleteOne(query);
+
+        if (result.deletedCount === 0) {
+          return res.status(404).send({ error: 'Food item not found' });
+        }
+
+        res.send({ message: 'Food item deleted successfully' });
+      } catch (error) {
+        console.error('Error deleting food data:', error);
+        res.status(500).send({ error: 'Internal server error' });
+      }
+    });
 
 
 
