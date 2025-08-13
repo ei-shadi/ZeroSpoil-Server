@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Alice Johnson",
+    "role": "Food Enthusiast",
+    "photo": "https://randomuser.me/api/portraits/women/65.jpg",
+    "text": "ZeroSpoil helped me keep track of my groceries perfectly. I never waste food anymore!"
+  },
+  {
+    "id": 2,
+    "name": "Mark Smith",
+    "role": "Home Chef",
+    "photo": "https://randomuser.me/api/portraits/men/44.jpg",
+    "text": "The reminders saved my kitchen from tons of spoiled food. Love the simplicity!"
+  },
+  {
+    "id": 3,
+    "name": "Sara Williams",
+    "role": "Sustainability Advocate",
+    "photo": "https://randomuser.me/api/portraits/women/12.jpg",
+    "text": "Great app with a meaningful purpose. Tracking expiry dates is so easy now."
+  },
+  {
+    "id": 4,
+    "name": "John Doe",
+    "role": "Busy Parent",
+    "photo": "https://randomuser.me/api/portraits/men/33.jpg",
+    "text": "Managing food in a busy household was challenging, but ZeroSpoil makes it a breeze!"
+  },
+  {
+    "id": 5,
+    "name": "Emily Carter",
+    "role": "Nutritionist",
+    "photo": "https://randomuser.me/api/portraits/women/45.jpg",
+    "text": "ZeroSpoil helps my clients reduce waste and eat healthier by tracking expiry dates effectively."
+  },
+  {
+    "id": 6,
+    "name": "Michael Lee",
+    "role": "College Student",
+    "photo": "https://randomuser.me/api/portraits/men/52.jpg",
+    "text": "As a busy student, I appreciate how ZeroSpoil reminds me about food expiry and saves me money."
+  },
+  {
+    "id": 7,
+    "name": "Sophia Martinez",
+    "role": "Eco-conscious Shopper",
+    "photo": "https://randomuser.me/api/portraits/women/22.jpg",
+    "text": "I love that ZeroSpoil promotes sustainability and helps me avoid unnecessary food waste every day."
+  },
+  {
+    "id": 8,
+    "name": "David Kim",
+    "role": "Chef",
+    "photo": "https://randomuser.me/api/portraits/men/77.jpg",
+    "text": "ZeroSpoil keeps my kitchen organized and ensures I use ingredients before they spoil, crucial for my recipes."
+  },
+  {
+    "id": 9,
+    "name": "Olivia Brown",
+    "role": "Busy Mom",
+    "photo": "https://randomuser.me/api/portraits/women/36.jpg",
+    "text": "With my hectic schedule, ZeroSpoil’s reminders have made managing groceries effortless and stress-free."
+  },
+  {
+    "id": 10,
+    "name": "James Wilson",
+    "role": "Tech Enthusiast",
+    "photo": "https://randomuser.me/api/portraits/men/19.jpg",
+    "text": "The app’s user-friendly design and helpful notifications make food management easy and fun."
+  }
+]

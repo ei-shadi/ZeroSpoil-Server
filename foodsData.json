@@ -154,5 +154,93 @@
     "expiryDate": "2025-09-11",
     "image": "https://i.ibb.co/BHSjggQM/Carrots.jpg",
     "userEmail": "eftajulislam.coder@gmail.com"
+  },
+  {
+    "id": 20,
+    "title": "Spinach",
+    "category": "Vegetable",
+    "quantity": "500g",
+    "expiryDate": "2025-07-31",
+    "image": "https://i.ibb.co/C3RbLWGG/Tomatoes.jpg"
+  },
+  {
+    "id": 21,
+    "title": "Blueberries",
+    "category": "Fruit",
+    "quantity": "1 box",
+    "expiryDate": "2025-08-03",
+    "image": "https://i.ibb.co/Ld6sWGk3/Strawberries.jpg"
+  },
+  {
+    "id": 22,
+    "title": "Ground Beef",
+    "category": "Meat",
+    "quantity": "400g",
+    "expiryDate": "2025-08-01",
+    "image": "https://i.ibb.co/pBzS2V1N/Chicken-Breast.jpg"
+  },
+  {
+    "id": 23,
+    "title": "Greek Yogurt",
+    "category": "Dairy",
+    "quantity": "400g",
+    "expiryDate": "2025-08-04",
+    "image": "https://i.ibb.co/PsC042Nq/Yogurt.jpg"
+  },
+  {
+    "id": 24,
+    "title": "Whole Wheat Bread",
+    "category": "Bakery",
+    "quantity": "1 loaf",
+    "expiryDate": "2025-08-26",
+    "image": "https://i.ibb.co/gLnkdGVs/Bread.jpg"
+  },
+  {
+    "id": 25,
+    "title": "Cucumber",
+    "category": "Vegetable",
+    "quantity": "2 pcs",
+    "expiryDate": "2025-08-24",
+    "image": "https://i.ibb.co/BHSjggQM/Carrots.jpg"
+  },
+  {
+    "id": 26,
+    "title": "Honey",
+    "category": "Condiment",
+    "quantity": "250g",
+    "expiryDate": "2025-08-28",
+    "image": "https://i.ibb.co/jZTRDt4h/Cheddar-Cheese.jpg"
+  },
+  {
+    "id": 27,
+    "title": "Apple Juice",
+    "category": "Beverage",
+    "quantity": "1 liter",
+    "expiryDate": "2025-08-29",
+    "image": "https://i.ibb.co/G3nGb14y/Orange-Juice.jpg"
+  },
+  {
+    "id": 28,
+    "title": "Red Bell Pepper",
+    "category": "Vegetable",
+    "quantity": "3 pcs",
+    "expiryDate": "2025-08-30",
+    "image": "https://i.ibb.co/pTnyGxd/Lettuce.jpg"
+  },
+  {
+    "id": 29,
+    "title": "Walnuts",
+    "category": "Nuts",
+    "quantity": "200g",
+    "expiryDate": "2025-12-15",
+    "image": "https://i.ibb.co/XfRGzWkM/Almond-Milk.jpg"
+  },
+  {
+    "id": 30,
+    "title": "Oatmeal",
+    "category": "Grains",
+    "quantity": "500g",
+    "expiryDate": "2026-03-01",
+    "image": "https://i.ibb.co/G3BqvvmM/Pasta.jpg"
   }
 ]
